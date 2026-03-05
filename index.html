@@ -4,9 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Proposta Comercial</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <style>
         * {
@@ -16,58 +17,64 @@
         }
         
         body {
-            font-family: 'Poppins', sans-serif;
-            min-height: 100vh;
-            overflow-x: hidden;
-            background: #0f0f14;
-            position: relative;
+            font-family: 'Outfit', sans-serif;
+            background: #0c0c12;
             color: white;
+            overflow-x: hidden;
         }
-        /* BOLAS ABSTRATAS */
+        /* FUNDO ABSTRATO */
         
-        .bg-shape {
+        .bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+        
+        .ball {
             position: absolute;
             border-radius: 50%;
             filter: blur(120px);
-            opacity: 0.85;
-            animation: move 20s infinite alternate ease-in-out;
+            opacity: 0.8;
+            animation: float 20s infinite alternate ease-in-out;
         }
         
-        .shape1 {
+        .ball1 {
             width: 500px;
             height: 500px;
-            background: #ff2e88;
-            top: -100px;
-            left: -100px;
+            background: #ff0066;
+            top: -120px;
+            left: -120px;
         }
         
-        .shape2 {
+        .ball2 {
             width: 600px;
             height: 600px;
-            background: #6f2cff;
+            background: #6a00ff;
             bottom: -200px;
-            right: -150px;
+            right: -200px;
             animation-duration: 25s;
         }
         
-        .shape3 {
+        .ball3 {
             width: 450px;
             height: 450px;
-            background: #ff6a00;
+            background: #ff7a00;
             top: 40%;
             left: 40%;
             animation-duration: 18s;
         }
         
-        @keyframes move {
+        @keyframes float {
             0% {
-                transform: translate(0, 0);
+                transform: translate(0, 0)
             }
             50% {
-                transform: translate(120px, -80px);
+                transform: translate(120px, -80px)
             }
             100% {
-                transform: translate(-80px, 60px);
+                transform: translate(-80px, 60px)
             }
         }
         /* RUÍDO */
@@ -75,20 +82,17 @@
         body::after {
             content: "";
             position: fixed;
-            top: 0;
-            left: 0;
             width: 100%;
             height: 100%;
+            top: 0;
+            left: 0;
             background-image: url("https://grainy-gradients.vercel.app/noise.svg");
-            opacity: 0.07;
+            opacity: 0.06;
             pointer-events: none;
         }
         /* CONTAINER */
         
         .container {
-            position: relative;
-            z-index: 2;
-            width: 95%;
             max-width: 1200px;
             margin: auto;
             padding: 80px 20px;
@@ -97,7 +101,6 @@
         
         h1 {
             font-size: 42px;
-            font-weight: 700;
             margin-bottom: 10px;
         }
         
@@ -108,30 +111,30 @@
         
         .plans {
             display: flex;
-            flex-wrap: wrap;
             gap: 30px;
+            flex-wrap: wrap;
             justify-content: center;
         }
+        /* CARDS */
         
         .card {
             width: 350px;
             padding: 40px 30px;
-            border-radius: 25px;
+            border-radius: 24px;
             background: rgba(255, 255, 255, 0.08);
-            backdrop-filter: blur(20px);
+            backdrop-filter: blur(18px);
             border: 1px solid rgba(255, 255, 255, 0.15);
-            transition: 0.4s;
+            transition: 0.35s;
         }
         
         .card:hover {
-            transform: translateY(-12px);
-            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.14);
         }
         
         .card h2 {
             font-size: 24px;
             margin-bottom: 15px;
-            font-weight: 600;
         }
         
         .price {
@@ -140,18 +143,18 @@
             margin-bottom: 10px;
         }
         
-        .small-text {
+        .small {
             font-size: 13px;
             opacity: 0.7;
-            margin-bottom: 15px;
+            margin-bottom: 10px;
         }
         
         ul {
             list-style: none;
             text-align: left;
-            line-height: 1.8;
+            line-height: 1.9;
             font-size: 14px;
-            margin-bottom: 30px;
+            margin-bottom: 25px;
         }
         
         button {
@@ -167,15 +170,16 @@
         }
         
         button:hover {
-            background: #ff2e88;
+            background: #ff0066;
             color: white;
         }
         
         footer {
-            margin-top: 80px;
+            margin-top: 70px;
             font-size: 12px;
             opacity: 0.6;
         }
+        /* RESPONSIVO */
         
         @media(max-width:900px) {
             .plans {
@@ -188,69 +192,98 @@
 
 <body>
 
-    <div class="bg-shape shape1"></div>
-    <div class="bg-shape shape2"></div>
-    <div class="bg-shape shape3"></div>
+    <div class="bg">
+        <div class="ball ball1"></div>
+        <div class="ball ball2"></div>
+        <div class="ball ball3"></div>
+    </div>
 
     <div class="container">
+
         <h1>Proposta Comercial</h1>
-        <div class="subtitle">Gestão de Conteúdo & Branding</div>
+        <p class="subtitle">Gestão de Conteúdo e Branding</p>
 
         <div class="plans">
 
-            <!-- BÁSICO -->
+            <!-- PLANO BÁSICO -->
+
             <div class="card">
+
                 <h2>Básico</h2>
+
                 <div class="price">R$ 790 / mês</div>
+
                 <ul>
                     <li>• 4 posts mensais</li>
-                    <li>• Legendas estratégicas</li>
                     <li>• 1 captação presencial / mês</li>
+                    <li>• Sessão de fotos a cada 2 meses</li>
                 </ul>
+
                 <a href="https://w.app/g2vfxj?text=Olá,%20quero%20fechar%20o%20Plano%20Básico" target="_blank">
                     <button>Selecionar Plano</button>
                 </a>
+
             </div>
 
-            <!-- MÉDIO -->
+
+            <!-- PLANO MÉDIO -->
+
             <div class="card">
+
                 <h2>Médio</h2>
+
                 <div class="price">1º mês: R$ 1.400</div>
-                <div class="small-text">(Branding completo)</div>
+                <div class="small">(Branding completo)</div>
+
                 <div class="price">A partir do 2º mês: R$ 1.000</div>
+
                 <ul>
                     <li>• Identidade visual completa</li>
                     <li>• Logo + variações</li>
                     <li>• 3 posts estratégicos</li>
                     <li>• 4 posts mensais</li>
                     <li>• Captação quinzenal</li>
+                    <li>• Sessão de fotos a cada 2 meses</li>
                 </ul>
+
                 <a href="https://w.app/g2vfxj?text=Olá,%20quero%20fechar%20o%20Plano%20Médio" target="_blank">
                     <button>Selecionar Plano</button>
                 </a>
+
             </div>
 
-            <!-- PREMIUM -->
+
+            <!-- PLANO PREMIUM -->
+
             <div class="card">
+
                 <h2>Premium</h2>
+
                 <div class="price">1º mês: R$ 2.400</div>
-                <div class="small-text">(R$ 1.400 Branding + R$ 1.000 Gestão)</div>
+                <div class="small">(R$ 1.400 Branding + R$ 1.000 Gestão)</div>
+
                 <div class="price">A partir do 2º mês: R$ 1.200</div>
+
                 <ul>
                     <li>• Branding completo</li>
                     <li>• 4 a 8 posts mensais</li>
-                    <li>• Captação quinzenal</li>
+                    <li>• Captação quinzenal ou semanal</li>
                     <li>• Sessão de fotos a cada 2 meses</li>
                     <li>• Materiais estratégicos extras</li>
                 </ul>
+
                 <a href="https://w.app/g2vfxj?text=Olá,%20quero%20fechar%20o%20Plano%20Premium" target="_blank">
                     <button>Selecionar Plano</button>
                 </a>
+
             </div>
 
         </div>
 
-        <footer>Proposta válida por 7 dias</footer>
+        <footer>
+            Proposta válida por 7 dias
+        </footer>
+
     </div>
 
 </body>
